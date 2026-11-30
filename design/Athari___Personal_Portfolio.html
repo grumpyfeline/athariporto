@@ -1,0 +1,951 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Athari — Personal Portfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="fde1a665e824bfad===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#006398',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCE5FF',
+        'light-on-secondary-container': '#003351',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#E2E8F0',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#CBD5E1',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-surface-container-highest': '#DCE9FF',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#334155',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#94A3B8',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F1F5F9',
+        'light-inverse-primary': '#93C5FD',
+        'light-shadow': '#0B1C30',
+        'light-scrim': '#0B1C30',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    .y2k-bg-grid {
+      background-color: #E2E8F0;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.18) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.18) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .y2k-window {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 3px 10px rgba(11, 28, 48, 0.08);
+    }
+    .y2k-titlebar {
+      background: linear-gradient(180deg, #F8FAFC 0%, #E2E8F0 100%);
+    }
+    header.y2k-titlebar,
+    nav.y2k-titlebar {
+      background: linear-gradient(180deg, #FFFFFF 0%, #EEF2F7 24%, #DCE4EF 48%, #C4D0E0 51%, #DAE2EE 82%, #F1F5F9 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.98),
+        inset 0 -1px 0 rgba(148, 163, 184, 0.42),
+        0 1px 2px rgba(11, 28, 48, 0.06);
+    }
+    .y2k-bezel {
+      background: linear-gradient(180deg, #FFFFFF 0%, #E8EEF5 20%, #D2DCE8 48%, #B8C6D8 51%, #CFD9E6 84%, #E6ECF4 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.98),
+        inset 0 -1px 0 rgba(100, 116, 139, 0.35),
+        0 1px 2px rgba(11, 28, 48, 0.08);
+    }
+    nav[aria-label="Primary navigation"] a {
+      background: linear-gradient(180deg, #FFFFFF 0%, #EDF2F8 46%, #D8E1EC 52%, #E8EEF5 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    nav[aria-label="Primary navigation"] a:hover {
+      background: linear-gradient(180deg, #FFFFFF 0%, #E8F1FF 46%, #CFE0FA 52%, #E3EDFD 100%);
+    }
+    nav[aria-label="Primary navigation"] a.text-light-primary {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 48%, #EFF6FF 52%, #FFFFFF 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 -1px 3px rgba(11, 28, 48, 0.06);
+    }
+    .aero-gloss-primary {
+      background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 48%, #0037B0 52%, #002D94 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 2px 5px rgba(0, 55, 176, 0.28);
+    }
+    .aero-gloss-primary:hover {
+      background: linear-gradient(180deg, #3B82F6 0%, #2563EB 48%, #1D4ED8 52%, #0037B0 100%);
+    }
+    .aero-bevel-secondary {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 52%, #E2E8F0 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(11, 28, 48, 0.12);
+    }
+    .aero-bevel-secondary:hover {
+      background: linear-gradient(180deg, #FFFFFF 0%, #DCE9FF 100%);
+    }
+    .y2k-input {
+      box-shadow: inset 0 1px 3px rgba(11, 28, 48, 0.12);
+    }
+    .y2k-scanline {
+      background-image: repeating-linear-gradient(
+        0deg,
+        rgba(0, 55, 176, 0.03) 0px,
+        rgba(0, 55, 176, 0.03) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+    }
+  </style>
+</head>
+<body class="y2k-bg-grid text-light-on-surface font-body min-h-screen antialiased">
+  <div class="max-w-[1160px] mx-auto px-gutter-md md:px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+    <!-- 2000s Portal Top Chassis & Tabbed Navbar -->
+    <header class="y2k-window bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden">
+      <!-- Top Hardware Status Bar -->
+      <div class="y2k-bezel px-gutter-md py-gutter-xs border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <!-- Skeuomorphic Glossy Blue Orb Icon -->
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <defs>
+              <radialGradient id="navOrb" cx="35%" cy="30%" r="65%">
+                <stop offset="0%" stop-color="#93C5FD"></stop>
+                <stop offset="55%" stop-color="#1D4ED8"></stop>
+                <stop offset="100%" stop-color="#002682"></stop>
+              </radialGradient>
+            </defs>
+            <circle cx="12" cy="12" r="10" fill="url(#navOrb)" stroke="#FFFFFF" stroke-width="1"></circle>
+            <ellipse cx="9.5" cy="7.5" rx="4.5" ry="2.2" fill="#FFFFFF" fill-opacity="0.55" transform="rotate(-18 9.5 7.5)"></ellipse>
+          </svg>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface">ATHARI // PORTFOLIO PORTAL</span>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <span class="inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant">
+            <span class="w-2 h-2 rounded-full bg-light-primary-container inline-block" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Bali, Indonesia · Seeking Internship</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Folder-Tab Navbar -->
+      <nav aria-label="Primary navigation" class="y2k-titlebar px-gutter-md pt-gutter-sm border-b border-light-outline-variant flex flex-wrap items-end justify-between gap-gutter-sm">
+        <div class="flex flex-wrap items-end gap-gutter-xs">
+          <a href="#overview" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-t border border-b-0 border-light-outline-variant bg-light-surface-container-lowest text-light-primary -mb-px">
+            <!-- Skeuomorphic User Icon -->
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="userGlass" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#93C5FD"></stop>
+                  <stop offset="100%" stop-color="#0037B0"></stop>
+                </linearGradient>
+              </defs>
+              <circle cx="12" cy="7.5" r="4" fill="url(#userGlass)" stroke="#002682" stroke-width="1"></circle>
+              <path d="M4.5 20.5C4.5 16.5 7.8 14 12 14C16.2 14 19.5 16.5 19.5 20.5" fill="url(#userGlass)" stroke="#002682" stroke-width="1" stroke-linecap="round"></path>
+            </svg>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Overview</span>
+          </a>
+
+          <a href="#featured" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-t border border-b-0 border-light-outline-variant bg-light-surface-container text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition duration-state-change ease-state-change">
+            <!-- Skeuomorphic Blue Folder Icon -->
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M3 6C3 4.9 3.9 4 5 4H9.5L11.5 6.5H19C20.1 6.5 21 7.4 21 8.5V18C21 19.1 20.1 20 19 20H5C3.9 20 3 19.1 3 18V6Z" fill="#CCE5FF" stroke="#006398" stroke-width="1.25"></path>
+              <path d="M3 9.5H21V18C21 19.1 20.1 20 19 20H5C3.9 20 3 19.1 3 18V9.5Z" fill="#60A5FA" fill-opacity="0.45"></path>
+            </svg>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Featured Work</span>
+          </a>
+
+          <a href="#experience" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-t border border-b-0 border-light-outline-variant bg-light-surface-container text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition duration-state-change ease-state-change">
+            <!-- Skeuomorphic Clock/Timeline Icon -->
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5"></circle>
+              <circle cx="12" cy="12" r="7" fill="#EFF4FF"></circle>
+              <path d="M12 7.5V12L15 14" stroke="#0037B0" stroke-width="1.75" stroke-linecap="round"></path>
+            </svg>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Experience</span>
+          </a>
+
+          <a href="#skills" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-t border border-b-0 border-light-outline-variant bg-light-surface-container text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition duration-state-change ease-state-change">
+            <!-- Skeuomorphic Disc/Tools Icon -->
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" fill="#DCE9FF" stroke="#006398" stroke-width="1.25"></circle>
+              <circle cx="12" cy="12" r="3" fill="#FFFFFF" stroke="#0037B0" stroke-width="1.25"></circle>
+            </svg>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Skills</span>
+          </a>
+
+          <a href="#contact" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-t border border-b-0 border-light-outline-variant bg-light-surface-container text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition duration-state-change ease-state-change">
+            <!-- Skeuomorphic Envelope Icon -->
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="2.5" y="5" width="19" height="14" rx="2" fill="#CCE5FF" stroke="#006398" stroke-width="1.25"></rect>
+              <path d="M3.5 6.5L12 13L20.5 6.5" stroke="#0037B0" stroke-width="1.5" stroke-linecap="round"></path>
+            </svg>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Contact</span>
+          </a>
+        </div>
+
+        <div class="pb-gutter-xs hidden sm:flex items-center gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">SYS.REV 2026.11</span>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main 2000s Portal Grid: Left Rail (4 cols) + Main Showcase (8 cols) -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- LEFT SIDEBAR RAIL (Portrait, Quick Menu, Languages, Availability) -->
+      <aside class="lg:col-span-4 flex flex-col gap-gutter-lg">
+
+        <!-- Portrait Window Module (Unmodified unnamed-d0af46.jpg) -->
+        <section class="y2k-window bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+          <header class="y2k-titlebar px-gutter-md py-gutter-sm border-b border-light-outline-variant flex items-center justify-between">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="w-2.5 h-2.5 rounded-full bg-light-primary-container inline-block" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface">Profile Snapshot</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">ID_01</span>
+          </header>
+          <div class="p-gutter-md flex flex-col gap-gutter-md">
+            <div class="p-1.5 bg-light-surface-container border border-light-outline-variant rounded-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCqJ7pDfZTDxpEBCVBLXb-bVasR0aE9hga7loxg6B54mp4MoavmkwKvgnHlngZpYjI2PBQ4ehbP82c9nrScub4ecQ5oXIg192kal4W2d1oXS4WZQwTZ_X80zJ1Jo7U8p1ap8odPvduZr6CR9qUgKFWAzuzAAAh5cjX3KLemFq8cIuIM_L6QiRpsaKawNPMUmw8aDH8Y8Os2IBb_g2S6XGNe1JkPcE-AEi_LXtH73MOurzlkC13XSwEkSRSY" alt="Portrait of Athari" class="w-full aspect-square object-cover rounded-sm block" data-stitch-original-src="e7b45bd6a5f691b7===../../uploads/unnamed-d0af46.jpg">
+            </div>
+            <div class="flex flex-col gap-gutter-xs text-left">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Athari</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-left">
+                Business Technology &amp; AI Innovation Student at PIB College, Bali.
+              </p>
+            </div>
+            <div class="border-t border-light-outline-variant pt-gutter-sm flex flex-col gap-gutter-xs text-left">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">LOCATION</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Bali, Indonesia</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">FOCUS</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Data Analytics &amp; AI</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">STATUS</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-primary font-semibold">Open for Internship</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2000s Channel / Quick Index Module -->
+        <section class="y2k-window bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+          <header class="y2k-titlebar px-gutter-md py-gutter-sm border-b border-light-outline-variant flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface">Portal Directory</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">NAV</span>
+          </header>
+          <div class="p-gutter-sm flex flex-col gap-gutter-xs">
+            <a href="#overview" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-highest border border-light-outline-variant text-light-on-secondary-container">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Introduction &amp; Focus</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">01</span>
+            </a>
+            <a href="#featured" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-sm hover:bg-light-surface-container-low text-light-on-surface transition duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Featured Projects</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">02</span>
+            </a>
+            <a href="#experience" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-sm hover:bg-light-surface-container-low text-light-on-surface transition duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Leadership &amp; Education</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">03</span>
+            </a>
+            <a href="#skills" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-sm hover:bg-light-surface-container-low text-light-on-surface transition duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Technical Toolkit</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">04</span>
+            </a>
+            <a href="#contact" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-sm hover:bg-light-surface-container-low text-light-on-surface transition duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Direct Contact</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">05</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Multilingual Capabilities Module -->
+        <section class="y2k-window bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+          <header class="y2k-titlebar px-gutter-md py-gutter-sm border-b border-light-outline-variant flex items-center justify-between">
+            <div class="flex items-center gap-gutter-xs">
+              <!-- Skeuomorphic Globe Icon -->
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" fill="#CCE5FF" stroke="#006398" stroke-width="1.25"></circle>
+                <ellipse cx="12" cy="12" rx="4.5" ry="9" stroke="#0037B0" stroke-width="1.1"></ellipse>
+                <path d="M3.5 12H20.5" stroke="#0037B0" stroke-width="1.1"></path>
+              </svg>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface">Languages</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">4 SPOKEN</span>
+          </header>
+          <div class="p-gutter-md flex flex-col gap-gutter-sm text-left">
+            <div class="flex items-center justify-between border-b border-light-surface-container pb-gutter-xs">
+              <span data-design-text-token="body-md" class="font-body text-body-md font-semibold text-light-on-surface">Indonesian</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Native</span>
+            </div>
+            <div class="flex items-center justify-between border-b border-light-surface-container pb-gutter-xs">
+              <span data-design-text-token="body-md" class="font-body text-body-md font-semibold text-light-on-surface">English</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Near Native</span>
+            </div>
+            <div class="flex items-center justify-between border-b border-light-surface-container pb-gutter-xs">
+              <span data-design-text-token="body-md" class="font-body text-body-md font-semibold text-light-on-surface">Chinese</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">HSK 3</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md font-semibold text-light-on-surface">Japanese</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">JLPT N4</span>
+            </div>
+          </div>
+        </section>
+
+      </aside>
+
+      <!-- MAIN CONTENT COLUMN (Hero, Featured Projects, Experience & Education, Skills, Contact) -->
+      <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+
+        <!-- HERO SECTION (Single Primary CTA) -->
+        <section id="overview" class="y2k-window bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+          <header class="y2k-titlebar px-gutter-md py-gutter-sm border-b border-light-outline-variant flex items-center justify-between">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="w-2.5 h-2.5 rounded-full bg-light-primary inline-block" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface">01 // Welcome &amp; Value Proposition</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">ASPIRING DATA ANALYST</span>
+          </header>
+
+          <div class="relative overflow-hidden bg-light-secondary-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCSHUS3rYHHeMnUjCDJPGaBEkW6rb6SZB_LH-8of4ntz1ihU0Xa3-VxE-R7269Rjj6gXmPkjRJoyKvXhBF7YjtjpGNhJRC8gyyWN14Pmmy3Yr6lblRDKPpkgHNFcxvIJjx8TmMbUrt6iMIz6FGYAQNWpJykiuTbppQW7M5mfjIwhDyi4A7XuNYFheoTVdranryV5nvglrGq7TJPk1k96HOIdtP1R4o0Bp2Zcd4cdzqvZev703ULEzI8xuRPnPNV63IPRREy" alt aria-hidden="true" class="absolute inset-0 w-full h-full object-cover opacity-75 mix-blend-multiply pointer-events-none select-none" data-stitch-original-src="25408d6f42d2e4b6===../../images/hero_statistic_paper_blue.jpg">
+            <div class="absolute inset-0 bg-gradient-to-br from-light-surface-container-highest/65 via-light-secondary-container/60 to-light-inverse-primary/65 pointer-events-none" aria-hidden="true"></div>
+            <div class="relative z-10 y2k-scanline p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md text-left">
+              <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest/90 border border-light-outline-variant">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-secondary-container">BUSINESS TECHNOLOGY &amp; AI INNOVATION</span>
+              </div>
+
+              <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-left text-balance">
+                Turning raw web &amp; review data into clear business decisions.
+              </h1>
+
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface text-left max-w-prose text-pretty">
+                I am Athari, a Business Technology and AI Innovation student in Bali with hands-on experience in spreadsheet analytics, large-scale data collection with Apify scrapers, and sentiment analysis. I am seeking a business technology internship where I can apply analytical rigor and keep learning.
+              </p>
+
+              <!-- Single Primary CTA in Hero View -->
+              <div class="pt-gutter-sm flex flex-wrap items-center gap-gutter-md">
+                <!-- COMPONENT: button-primary -->
+                <a href="#featured" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="aero-gloss-primary inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded border border-light-primary text-light-on-primary transition duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Featured Work</span>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path d="M5 12H19M13 6L19 12L13 18" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </a>
+
+                <a href="#contact" class="font-label text-label-lg text-light-primary hover:underline px-gutter-sm py-gutter-xs">
+                  Contact Athari →
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recessed Telemetry Bar (2000s console strip) -->
+          <div class="bg-light-surface-container-low border-t border-light-outline-variant px-gutter-lg py-gutter-sm grid grid-cols-1 sm:grid-cols-3 gap-gutter-md text-left">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">CORE ANALYTICS</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Apify · Excel · Python</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">LEADERSHIP REACH</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">30+ Campus Sponsors</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">COMMUNICATION</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">4 Languages Spoken</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- FEATURE SECTION: FEATURED PROJECTS -->
+        <section id="featured" class="y2k-window bg-light-secondary-container border border-light-outline-variant rounded-md overflow-hidden">
+          <header class="y2k-titlebar px-gutter-md py-gutter-sm border-b border-light-outline-variant flex items-center justify-between">
+            <div class="flex items-center gap-gutter-xs">
+              <!-- Skeuomorphic Magnifying Glass / Inspector Icon -->
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="6.5" fill="#CCE5FF" stroke="#0037B0" stroke-width="1.5"></circle>
+                <path d="M15.5 15.5L20.5 20.5" stroke="#334155" stroke-width="2.5" stroke-linecap="round"></path>
+              </svg>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface">02 // Featured Projects</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">2 CASE STUDIES</span>
+          </header>
+
+          <div class="p-gutter-lg flex flex-col gap-gutter-lg bg-gradient-to-br from-light-surface-container-highest via-light-secondary-container to-light-inverse-primary/60">
+            <!-- Featured Project 1 -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="y2k-titlebar border border-light-outline-variant rounded-md overflow-hidden grid grid-cols-1 md:grid-cols-12">
+              <div class="md:col-span-4 bg-light-surface-container-lowest border-b md:border-b-0 md:border-r border-light-outline-variant flex items-center justify-center overflow-hidden min-h-[180px]">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBzGuTZz8vGX5NcRHf95cdAKA32HeNdhpZ9E8oqS8tqpA3mUmKMDF9SNn1krSg5O_VWg24HqkiqPUZ8V54mtH-YDiDveMqXBOLOEB6GFU5kTrSHrsOwX6We5sUKTsNuHAZN8q7zjY1jI4W3j4I86yj-X8KyUJComEqXz-2W4S_w7V1styrGmcbkezmzAx86ZAuQlLkAQry9_q_rRvwGZIrAgUNEC-sE-nty9j1XRoIHPEjmV4HPWGkVspIw" alt="MalesMasak — Gig Economy App logo" class="w-full h-full object-contain p-gutter-sm block" data-stitch-original-src="d3461d11a799149f===../../uploads/screenshot-2026-11-30-at-22-37-36-246fd7.png">
+              </div>
+
+              <div class="md:col-span-8 p-gutter-lg flex flex-col justify-between gap-gutter-sm text-left">
+                <div class="flex flex-col gap-gutter-xs text-left">
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">MalesMasak — Gig Economy App</h3>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">MARKETPLACE</span>
+                  </div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-left text-pretty">
+                    Created a gig economy app featuring a personalised cooking service marketplace that connects dorm students with culinary students for convenient, tailored meals.
+                  </p>
+                </div>
+                <div class="pt-gutter-xs flex flex-wrap items-center gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface">Product Concept</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface">Two-Sided Marketplace</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Featured Project 2 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="y2k-titlebar border border-light-outline-variant rounded-md overflow-hidden grid grid-cols-1 md:grid-cols-12">
+              <div class="md:col-span-4 bg-light-surface-container-highest border-b md:border-b-0 md:border-r border-light-outline-variant flex items-center justify-center overflow-hidden min-h-[180px]">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDnEOwElOJvhW2dx1yiLuQqvx6MkGEjpxmGmAQ45HGJ8QZTQkPGN7jCyC3c8QklboFgjNzYprJULSJRkJeGTvyWtu74grnoE7cK2dWmRkBJSOhQ-M8zPLq4KqfMdAJkElhXKOs5boIMSdowlAtmH0fEq0Vu9S5scJUnN0LcUJNOayXhOX-odm7BVnAJzZgw2xBdy7hj-GPytnasawMelXmrC_GolzZtTGPP1aM4vDKgi16_cyR-VrQfNh03" alt="Monkey Forest, Bali mossy stone statues" class="w-full h-full object-cover object-center block" data-stitch-original-src="ab70027a5a1fe0b8===../../uploads/screenshot-2026-11-30-at-22-41-17-1752ed.png">
+              </div>
+
+              <div class="md:col-span-8 p-gutter-lg flex flex-col justify-between gap-gutter-sm text-left">
+                <div class="flex flex-col gap-gutter-xs text-left">
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Sentiment Analysis — Monkey Forest, Bali</h3>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">DATA ANALYTICS</span>
+                  </div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-left text-pretty">
+                    Performed an extensive visitor review sentiment analysis of Monkey Forest, a major tourism attraction in Bali, applying text preprocessing and sentiment classification techniques.
+                  </p>
+                </div>
+                <div class="pt-gutter-xs flex flex-wrap items-center gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-sm bg-light-surface-container border border-light-outline-variant text-light-on-surface">Text Preprocessing</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-sm bg-light-surface-container border border-light-outline-variant text-light-on-surface">Sentiment Analysis</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-sm bg-light-surface-container border border-light-outline-variant text-light-on-surface">Python</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- EXPERIENCE & EDUCATION SECTION -->
+        <section id="experience" class="y2k-window bg-light-secondary-container border border-light-outline-variant rounded-md overflow-hidden">
+          <header class="y2k-titlebar px-gutter-md py-gutter-sm border-b border-light-outline-variant flex items-center justify-between">
+            <div class="flex items-center gap-gutter-xs">
+              <!-- Skeuomorphic Document / Badge Icon -->
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="4" y="3" width="16" height="18" rx="2" fill="#FFFFFF" stroke="#006398" stroke-width="1.5"></rect>
+                <path d="M8 8H16M8 12H16M8 16H13" stroke="#0037B0" stroke-width="1.5" stroke-linecap="round"></path>
+              </svg>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface">03 // Leadership &amp; Education</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">TRACK RECORD</span>
+          </header>
+
+          <div class="p-gutter-lg flex flex-col gap-gutter-lg text-left bg-gradient-to-br from-light-surface-container-highest via-light-secondary-container to-light-inverse-primary/60">
+            <!-- Organisational Experience -->
+            <div class="flex flex-col gap-gutter-md text-left">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Organisational Experience</h2>
+
+              <div class="flex flex-col gap-gutter-md">
+                <div class="y2k-titlebar p-gutter-md rounded-sm border border-light-outline-variant flex flex-col gap-gutter-xs text-left">
+                  <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">PR Division, Follow Ups PIC — PIB College Student Association (HIMA)</h3>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Present</span>
+                  </div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-left">
+                    Handle 30+ sponsor reach-outs for campus events and manage judges for Bizception, an online campus-led business competition.
+                  </p>
+                </div>
+
+                <div class="y2k-titlebar p-gutter-md rounded-sm border border-light-outline-variant flex flex-col gap-gutter-xs text-left">
+                  <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Volunteer Leader — My Healthy Kidney (NGO)</h3>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary tabular-nums">2024 – 2025</span>
+                  </div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-left">
+                    Led a volunteer community service team spreading awareness of hydration and kidney health to children in schools.
+                  </p>
+                </div>
+
+                <div class="y2k-titlebar p-gutter-md rounded-sm border border-light-outline-variant flex flex-col gap-gutter-xs text-left">
+                  <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Freshman Team Leader — Campus Orientation</h3>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Best in Orientation</span>
+                  </div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-left">
+                    Led a freshman team through campus orientation challenges and earned the Best in Orientation award.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Education -->
+            <div class="border-t border-light-outline-variant pt-gutter-lg flex flex-col gap-gutter-md text-left">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Education</h2>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <div class="y2k-titlebar p-gutter-md rounded-sm border border-light-outline-variant flex flex-col gap-gutter-xs text-left">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Expected Nov 2030</span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">PIB College, Bali, Indonesia</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-left">
+                    Bachelor of Applied Sciences in Business Technology and AI Innovation
+                  </p>
+                </div>
+
+                <div class="y2k-titlebar p-gutter-md rounded-sm border border-light-outline-variant flex flex-col gap-gutter-xs text-left">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Jul 2023 – Jul 2026</span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">SMA CHIS Denpasar, Bali</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-left">
+                    Senior High School Diploma
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKILLS & TOOLS SECTION (Interactive 2000s Folder Tabs) -->
+        <section id="skills" class="y2k-window bg-light-secondary-container border border-light-outline-variant rounded-md overflow-hidden">
+          <header class="y2k-titlebar px-gutter-md py-gutter-sm border-b border-light-outline-variant flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface">04 // Technical Toolkit &amp; Skills</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">INTERACTIVE TABS</span>
+          </header>
+
+          <div class="p-gutter-lg bg-gradient-to-br from-light-surface-container-highest via-light-secondary-container to-light-inverse-primary/60">
+            <!-- COMPONENT: tabs-horizontal -->
+            <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+              <div role="tablist" aria-label="Skill categories" class="flex flex-wrap items-end gap-gutter-xs border-b border-light-outline-variant">
+                <button role="tab" id="tab-analytics" aria-selected="true" aria-controls="panel-analytics" tabindex="0" class="skill-tab px-gutter-md py-gutter-sm rounded-t border border-b-0 border-light-outline-variant y2k-titlebar text-light-primary -mb-px">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Data &amp; Analytics</span>
+                </button>
+                <button role="tab" id="tab-tools" aria-selected="false" aria-controls="panel-tools" tabindex="-1" class="skill-tab px-gutter-md py-gutter-sm rounded-t border border-b-0 border-light-outline-variant bg-light-surface-container text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Business &amp; Design</span>
+                </button>
+                <button role="tab" id="tab-soft" aria-selected="false" aria-controls="panel-soft" tabindex="-1" class="skill-tab px-gutter-md py-gutter-sm rounded-t border border-b-0 border-light-outline-variant bg-light-surface-container text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Soft Skills</span>
+                </button>
+              </div>
+
+              <!-- Panel 1: Data & Analytics -->
+              <div role="tabpanel" id="panel-analytics" aria-labelledby="tab-analytics" tabindex="0" class="skill-panel p-gutter-lg y2k-titlebar border border-t-0 border-light-outline-variant rounded-b-md text-left">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                  <!-- Card 1: Google Sheets & Microsoft Excel (Green Excel Skeuomorphic Icon from screenshot) -->
+                  <div class="p-gutter-sm rounded-sm bg-light-surface-container-lowest border border-light-outline-variant flex items-start gap-gutter-md">
+                    <div class="w-11 h-11 shrink-0 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center p-1" aria-hidden="true">
+                      <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">
+                        <defs>
+                          <linearGradient id="excelGreen" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#4ADE80"></stop>
+                            <stop offset="48%" stop-color="#16A34A"></stop>
+                            <stop offset="100%" stop-color="#15803D"></stop>
+                          </linearGradient>
+                          <linearGradient id="excelSheet" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#FFFFFF"></stop>
+                            <stop offset="100%" stop-color="#E2E8F0"></stop>
+                          </linearGradient>
+                        </defs>
+                        <!-- Spreadsheet page behind -->
+                        <rect x="13" y="5" width="22" height="28" rx="2.5" fill="url(#excelSheet)" stroke="#64748B" stroke-width="1.2"></rect>
+                        <rect x="16" y="9" width="7" height="4" rx="0.5" fill="#86EFAC"></rect>
+                        <rect x="25" y="9" width="7" height="4" rx="0.5" fill="#BBF7D0"></rect>
+                        <rect x="16" y="15" width="7" height="4" rx="0.5" fill="#BBF7D0"></rect>
+                        <rect x="25" y="15" width="7" height="4" rx="0.5" fill="#86EFAC"></rect>
+                        <rect x="16" y="21" width="7" height="4" rx="0.5" fill="#86EFAC"></rect>
+                        <rect x="25" y="21" width="7" height="4" rx="0.5" fill="#BBF7D0"></rect>
+                        <rect x="16" y="27" width="7" height="3" rx="0.5" fill="#CBD5E1"></rect>
+                        <rect x="25" y="27" width="7" height="3" rx="0.5" fill="#CBD5E1"></rect>
+                        <!-- Glossy Green Excel X Tile -->
+                        <rect x="4" y="10" width="20" height="22" rx="3" fill="url(#excelGreen)" stroke="#14532D" stroke-width="1.2"></rect>
+                        <rect x="5.2" y="11.2" width="17.6" height="8" rx="2" fill="#FFFFFF" fill-opacity="0.28"></rect>
+                        <path d="M9.5 16L18.5 26M18.5 16L9.5 26" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"></path>
+                      </svg>
+                    </div>
+                    <div class="flex flex-col text-left">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface block">Excel &amp; Google Sheets</span>
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Spreadsheet modeling and reporting</span>
+                    </div>
+                  </div>
+
+                  <!-- Card 2: Apify Scrapers (Glossy Globe + Magnifier Skeuomorphic Icon) -->
+                  <div class="p-gutter-sm rounded-sm bg-light-surface-container-lowest border border-light-outline-variant flex items-start gap-gutter-md">
+                    <div class="w-11 h-11 shrink-0 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center p-1" aria-hidden="true">
+                      <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">
+                        <defs>
+                          <radialGradient id="apifyGlobe" cx="35%" cy="30%" r="65%">
+                            <stop offset="0%" stop-color="#93C5FD"></stop>
+                            <stop offset="60%" stop-color="#1D4ED8"></stop>
+                            <stop offset="100%" stop-color="#002682"></stop>
+                          </radialGradient>
+                        </defs>
+                        <circle cx="18" cy="19" r="12" fill="url(#apifyGlobe)" stroke="#002682" stroke-width="1.2"></circle>
+                        <ellipse cx="18" cy="19" rx="5.5" ry="12" stroke="#DBEAFE" stroke-width="1"></ellipse>
+                        <path d="M6.5 19H29.5" stroke="#DBEAFE" stroke-width="1"></path>
+                        <ellipse cx="14.5" cy="13" rx="4.5" ry="2" fill="#FFFFFF" fill-opacity="0.45" transform="rotate(-20 14.5 13)"></ellipse>
+                        <!-- Magnifier overlay -->
+                        <circle cx="27" cy="26" r="5.5" fill="#E0F2FE" fill-opacity="0.85" stroke="#334155" stroke-width="1.5"></circle>
+                        <path d="M31 30L35.5 34.5" stroke="#334155" stroke-width="2.4" stroke-linecap="round"></path>
+                      </svg>
+                    </div>
+                    <div class="flex flex-col text-left">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface block">Apify Scrapers</span>
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Large-scale web data collection</span>
+                    </div>
+                  </div>
+
+                  <!-- Card 3: Text Preprocessing & Sentiment Analysis (Glossy Document & Glass Inspector Icon) -->
+                  <div class="p-gutter-sm rounded-sm bg-light-surface-container-lowest border border-light-outline-variant flex items-start gap-gutter-md">
+                    <div class="w-11 h-11 shrink-0 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center p-1" aria-hidden="true">
+                      <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">
+                        <defs>
+                          <linearGradient id="docGlass" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#FFFFFF"></stop>
+                            <stop offset="100%" stop-color="#DBEAFE"></stop>
+                          </linearGradient>
+                        </defs>
+                        <rect x="8" y="6" width="20" height="26" rx="2.5" fill="url(#docGlass)" stroke="#006398" stroke-width="1.3"></rect>
+                        <path d="M12 12H24M12 17H24M12 22H19" stroke="#1D4ED8" stroke-width="1.6" stroke-linecap="round"></path>
+                        <circle cx="26" cy="25" r="6" fill="#93C5FD" fill-opacity="0.7" stroke="#0037B0" stroke-width="1.5"></circle>
+                        <path d="M30.5 29.5L35 34" stroke="#002682" stroke-width="2.4" stroke-linecap="round"></path>
+                      </svg>
+                    </div>
+                    <div class="flex flex-col text-left">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface block">Text Preprocessing &amp; Sentiment Analysis</span>
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Review cleaning and polarity scoring</span>
+                    </div>
+                  </div>
+
+                  <!-- Card 4: Basic Python (Glossy Script Window & Gears Skeuomorphic Icon) -->
+                  <div class="p-gutter-sm rounded-sm bg-light-surface-container-lowest border border-light-outline-variant flex items-start gap-gutter-md">
+                    <div class="w-11 h-11 shrink-0 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center p-1" aria-hidden="true">
+                      <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">
+                        <defs>
+                          <linearGradient id="winBar" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#60A5FA"></stop>
+                            <stop offset="100%" stop-color="#1D4ED8"></stop>
+                          </linearGradient>
+                        </defs>
+                        <rect x="5" y="7" width="30" height="25" rx="3" fill="#FFFFFF" stroke="#64748B" stroke-width="1.3"></rect>
+                        <path d="M5 10C5 8.34315 6.34315 7 8 7H32C33.6569 7 35 8.34315 35 10V13H5V10Z" fill="url(#winBar)"></path>
+                        <circle cx="9" cy="10" r="1" fill="#FFFFFF"></circle>
+                        <circle cx="12.5" cy="10" r="1" fill="#DBEAFE"></circle>
+                        <!-- Metallic Gear inside window -->
+                        <circle cx="20" cy="22.5" r="5" fill="#CBD5E1" stroke="#334155" stroke-width="1.4"></circle>
+                        <circle cx="20" cy="22.5" r="2" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"></circle>
+                        <path d="M20 15.5V17.5M20 27.5V29.5M13 22.5H15M25 22.5H27M15.2 17.7L16.6 19.1M23.4 25.9L24.8 27.3M24.8 17.7L23.4 19.1M16.6 25.9L15.2 27.3" stroke="#334155" stroke-width="1.4" stroke-linecap="round"></path>
+                      </svg>
+                    </div>
+                    <div class="flex flex-col text-left">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface block">Basic Python</span>
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Data scripting and automation</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Panel 2: Business & Design -->
+              <div role="tabpanel" id="panel-tools" aria-labelledby="tab-tools" tabindex="0" hidden class="skill-panel p-gutter-lg y2k-titlebar border border-t-0 border-light-outline-variant rounded-b-md text-left">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                  <div class="p-gutter-sm rounded-sm bg-light-surface-container-lowest border border-light-outline-variant flex items-start gap-gutter-md">
+                    <div class="w-11 h-11 shrink-0 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center p-1" aria-hidden="true">
+                      <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">
+                        <defs>
+                          <linearGradient id="metaBlue" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#60A5FA"></stop>
+                            <stop offset="100%" stop-color="#0037B0"></stop>
+                          </linearGradient>
+                        </defs>
+                        <rect x="6" y="8" width="28" height="24" rx="4" fill="url(#metaBlue)" stroke="#002682" stroke-width="1.2"></rect>
+                        <rect x="7.5" y="9.5" width="25" height="8" rx="2.5" fill="#FFFFFF" fill-opacity="0.25"></rect>
+                        <rect x="11" y="21" width="4" height="7" rx="1" fill="#FFFFFF"></rect>
+                        <rect x="18" y="17" width="4" height="11" rx="1" fill="#DBEAFE"></rect>
+                        <rect x="25" y="14" width="4" height="14" rx="1" fill="#FFFFFF"></rect>
+                      </svg>
+                    </div>
+                    <div class="flex flex-col text-left">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface block">Meta Business Manager</span>
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Campaign and page operations</span>
+                    </div>
+                  </div>
+
+                  <div class="p-gutter-sm rounded-sm bg-light-surface-container-lowest border border-light-outline-variant flex items-start gap-gutter-md">
+                    <div class="w-11 h-11 shrink-0 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center p-1" aria-hidden="true">
+                      <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">
+                        <path d="M8 10H22L33 21L21 33L10 22V10Z" fill="#CCE5FF" stroke="#006398" stroke-width="1.4" stroke-linejoin="round"></path>
+                        <circle cx="15" cy="16" r="2.5" fill="#FFFFFF" stroke="#0037B0" stroke-width="1.3"></circle>
+                        <path d="M18 24L24 18" stroke="#0037B0" stroke-width="2" stroke-linecap="round"></path>
+                      </svg>
+                    </div>
+                    <div class="flex flex-col text-left">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface block">Google Tag Manager</span>
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Event tracking and analytics tags</span>
+                    </div>
+                  </div>
+
+                  <div class="p-gutter-sm rounded-sm bg-light-surface-container-lowest border border-light-outline-variant flex items-start gap-gutter-md">
+                    <div class="w-11 h-11 shrink-0 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center p-1" aria-hidden="true">
+                      <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">
+                        <rect x="6" y="8" width="28" height="24" rx="3" fill="#FFFFFF" stroke="#64748B" stroke-width="1.3"></rect>
+                        <rect x="6" y="8" width="28" height="6" rx="2" fill="#1D4ED8"></rect>
+                        <rect x="10" y="18" width="9" height="10" rx="1.5" fill="#93C5FD" stroke="#0037B0" stroke-width="1"></rect>
+                        <rect x="22" y="18" width="8" height="4.5" rx="1" fill="#DBEAFE" stroke="#006398" stroke-width="1"></rect>
+                        <rect x="22" y="24" width="8" height="4" rx="1" fill="#E2E8F0" stroke="#64748B" stroke-width="1"></rect>
+                      </svg>
+                    </div>
+                    <div class="flex flex-col text-left">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface block">Figma &amp; Google Stitch</span>
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Interface wireframing and prototyping</span>
+                    </div>
+                  </div>
+
+                  <div class="p-gutter-sm rounded-sm bg-light-surface-container-lowest border border-light-outline-variant flex items-start gap-gutter-md">
+                    <div class="w-11 h-11 shrink-0 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center p-1" aria-hidden="true">
+                      <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">
+                        <rect x="14" y="6" width="12" height="8" rx="2" fill="#93C5FD" stroke="#0037B0" stroke-width="1.2"></rect>
+                        <rect x="6" y="25" width="11" height="8" rx="2" fill="#CCE5FF" stroke="#006398" stroke-width="1.2"></rect>
+                        <rect x="23" y="25" width="11" height="8" rx="2" fill="#CCE5FF" stroke="#006398" stroke-width="1.2"></rect>
+                        <path d="M20 14V19.5M20 19.5H11.5V25M20 19.5H28.5V25" stroke="#334155" stroke-width="1.5" stroke-linecap="round"></path>
+                      </svg>
+                    </div>
+                    <div class="flex flex-col text-left">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface block">draw.io</span>
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">System and process flowcharts</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Panel 3: Soft Skills -->
+              <div role="tabpanel" id="panel-soft" aria-labelledby="tab-soft" tabindex="0" hidden class="skill-panel p-gutter-lg y2k-titlebar border border-t-0 border-light-outline-variant rounded-b-md text-left">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                  <div class="p-gutter-sm rounded-sm bg-light-surface-container-lowest border border-light-outline-variant flex items-start gap-gutter-md">
+                    <div class="w-11 h-11 shrink-0 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center p-1" aria-hidden="true">
+                      <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">
+                        <circle cx="20" cy="13" r="5" fill="#60A5FA" stroke="#0037B0" stroke-width="1.3"></circle>
+                        <path d="M10 31C10 25 14.5 21.5 20 21.5C25.5 21.5 30 25 30 31" fill="#93C5FD" stroke="#0037B0" stroke-width="1.3" stroke-linecap="round"></path>
+                        <circle cx="11" cy="16" r="3" fill="#CBD5E1" stroke="#475569" stroke-width="1.1"></circle>
+                        <circle cx="29" cy="16" r="3" fill="#CBD5E1" stroke="#475569" stroke-width="1.1"></circle>
+                      </svg>
+                    </div>
+                    <div class="flex flex-col text-left">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface block">Leadership</span>
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Led NGO volunteer and orientation teams</span>
+                    </div>
+                  </div>
+
+                  <div class="p-gutter-sm rounded-sm bg-light-surface-container-lowest border border-light-outline-variant flex items-start gap-gutter-md">
+                    <div class="w-11 h-11 shrink-0 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center p-1" aria-hidden="true">
+                      <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">
+                        <circle cx="20" cy="17" r="8.5" fill="#DBEAFE" stroke="#0037B0" stroke-width="1.3"></circle>
+                        <path d="M16.5 26H23.5L22.5 31H17.5L16.5 26Z" fill="#CBD5E1" stroke="#334155" stroke-width="1.2"></path>
+                        <path d="M20 12V17L23 19" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round"></path>
+                      </svg>
+                    </div>
+                    <div class="flex flex-col text-left">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface block">Initiative &amp; Active Learning</span>
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Self-driven exploration of AI and scraping</span>
+                    </div>
+                  </div>
+
+                  <div class="p-gutter-sm rounded-sm bg-light-surface-container-lowest border border-light-outline-variant flex items-start gap-gutter-md">
+                    <div class="w-11 h-11 shrink-0 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center p-1" aria-hidden="true">
+                      <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">
+                        <circle cx="20" cy="20" r="12" fill="#CCE5FF" stroke="#006398" stroke-width="1.3"></circle>
+                        <ellipse cx="20" cy="20" rx="5.5" ry="12" stroke="#0037B0" stroke-width="1.1"></ellipse>
+                        <path d="M8.5 20H31.5" stroke="#0037B0" stroke-width="1.1"></path>
+                      </svg>
+                    </div>
+                    <div class="flex flex-col text-left">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface block">Adaptability</span>
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Cross-cultural communication in 4 languages</span>
+                    </div>
+                  </div>
+
+                  <div class="p-gutter-sm rounded-sm bg-light-surface-container-lowest border border-light-outline-variant flex items-start gap-gutter-md">
+                    <div class="w-11 h-11 shrink-0 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center p-1" aria-hidden="true">
+                      <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">
+                        <rect x="8" y="7" width="24" height="26" rx="3" fill="#FFFFFF" stroke="#006398" stroke-width="1.3"></rect>
+                        <path d="M13 15L16.5 18.5L23.5 11.5" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M13 23H26M13 27.5H22" stroke="#64748B" stroke-width="1.5" stroke-linecap="round"></path>
+                      </svg>
+                    </div>
+                    <div class="flex flex-col text-left">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface block">Attention to Detail</span>
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Structured sponsor follow-ups and data prep</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CONTACT & CTA SECTION (Labels for Blanks, No Placeholders, Single Primary CTA) -->
+        <section id="contact" class="y2k-window bg-light-secondary-container border border-light-outline-variant rounded-md overflow-hidden">
+          <header class="y2k-titlebar px-gutter-md py-gutter-sm border-b border-light-outline-variant flex items-center justify-between">
+            <div class="flex items-center gap-gutter-xs">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="2.5" y="5" width="19" height="14" rx="2" fill="#CCE5FF" stroke="#006398" stroke-width="1.25"></rect>
+                <path d="M3.5 6.5L12 13L20.5 6.5" stroke="#0037B0" stroke-width="1.5" stroke-linecap="round"></path>
+              </svg>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface">05 // Drop a Line — Internship &amp; Project Inquiries</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">DIRECT</span>
+          </header>
+
+          <div class="p-gutter-lg bg-gradient-to-br from-light-surface-container-highest via-light-secondary-container to-light-inverse-primary/60 grid grid-cols-1 md:grid-cols-12 gap-gutter-lg text-left">
+            <div class="md:col-span-5 flex flex-col gap-gutter-md text-left">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Let us connect</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-left text-pretty">
+                Available for Business Technology and Data Analyst internships. Reach out directly via email, phone, or the message form.
+              </p>
+              <div class="p-gutter-md rounded-sm y2k-titlebar border border-light-outline-variant flex flex-col gap-gutter-sm text-left">
+                <div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">EMAIL</span>
+                  <a href="mailto:athariknight@gmail.com" class="font-body text-body-md font-semibold text-light-primary hover:underline">athariknight@gmail.com</a>
+                </div>
+                <div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">PHONE</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">+62 878 8799 6565</span>
+                </div>
+                <div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">BASE</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Bali, Indonesia</span>
+                </div>
+              </div>
+            </div>
+
+            <form class="md:col-span-7 y2k-titlebar p-gutter-md rounded-md border border-light-outline-variant flex flex-col gap-gutter-md text-left" onsubmit="event.preventDefault(); document.getElementById(&#39;form-status&#39;).classList.remove(&#39;hidden&#39;);">
+              <!-- COMPONENT: input-field-text -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs text-left">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Your Name</span>
+                <input type="text" required class="y2k-input w-full px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-container/20 focus:outline-none">
+              </label>
+
+              <!-- COMPONENT: input-field-icon -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs text-left">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Email Address</span>
+                <input type="email" inputmode="email" required class="y2k-input w-full px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-container/20 focus:outline-none">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs text-left">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Message</span>
+                <textarea rows="3" required class="y2k-input w-full px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-container/20 focus:outline-none"></textarea>
+              </label>
+
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs">
+                <!-- COMPONENT: button-with-icon (Single Primary CTA) -->
+                <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="aero-gloss-primary inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded border border-light-primary text-light-on-primary transition duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="3" fill="#93C5FD" stroke="#FFFFFF" stroke-width="1.5"></rect>
+                    <path d="M3 6L12 13L21 6" stroke="#0037B0" stroke-width="1.75" stroke-linecap="round"></path>
+                  </svg>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Send Message</span>
+                </button>
+                <span id="form-status" class="hidden font-label text-label-sm text-light-primary">Message ready — thank you for reaching out.</span>
+              </div>
+            </form>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- 2000s Portal Footer -->
+    <footer class="y2k-window bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">ATHARI · PERSONAL PORTFOLIO · BALI, INDONESIA</span>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.skill-tab');
+      const panels = document.querySelectorAll('.skill-panel');
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => {
+            t.setAttribute('aria-selected', 'false');
+            t.setAttribute('tabindex', '-1');
+            t.classList.remove('bg-light-surface-container-lowest', 'text-light-primary', '-mb-px');
+            t.classList.add('bg-light-surface-container', 'text-light-on-surface-variant');
+          });
+          panels.forEach((p) => p.setAttribute('hidden', ''));
+
+          tab.setAttribute('aria-selected', 'true');
+          tab.setAttribute('tabindex', '0');
+          tab.classList.remove('bg-light-surface-container', 'text-light-on-surface-variant');
+          tab.classList.add('bg-light-surface-container-lowest', 'text-light-primary', '-mb-px');
+
+          const targetId = tab.getAttribute('aria-controls');
+          const targetPanel = document.getElementById(targetId);
+          if (targetPanel) targetPanel.removeAttribute('hidden');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "Athari — Personal Portfolio",
+  "description": "Personal portfolio portal for Athari, Business Technology & AI Innovation student at PIB College, Bali, showcasing data analytics, Apify scraping, sentiment analysis, leadership, and skills.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
